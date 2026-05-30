@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Animal Akinator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="card">
+  <div class="header">
+    <span class="mascot">🦉</span>
+    <div>
+      <div class="title">Animal Akinator</div>
+      <div class="subtitle">Think of any animal</div>
+    </div>
+    <div class="counter" id="qcount">Q 0</div>
+  </div>
+
+  <div class="progress-bar"><div class="progress-fill" id="pbar"></div></div>
+
+  <div class="chat" id="chat"></div>
+
+  <div class="quick-btns" id="quick-btns">
+    <button class="btn-quick yes" onclick="sendQuick('Yes')">Yes</button>
+    <button class="btn-quick no" onclick="sendQuick('No')">No</button>
+    <button class="btn-quick maybe" onclick="sendQuick('Sometimes')">Sometimes</button>
+    <button class="btn-quick" onclick="sendQuick('I don\'t know')">Not sure</button>
+  </div>
+
+  <div class="input-row">
+    <input class="aki-input" id="userinput" type="text" placeholder="Type your answer..." onkeydown="if(event.key==='Enter') sendMsg()" />
+    <button class="btn-send" id="sendbtn" onclick="sendMsg()">Send</button>
+  </div>
+
+  <div class="error-msg" id="errmsg">⚠ Could not connect to backend. Make sure Flask is running on port 5000.</div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
